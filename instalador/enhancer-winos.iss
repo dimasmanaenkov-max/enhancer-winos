@@ -26,8 +26,6 @@ CloseApplications=no
 
 [Languages]
 Name: "pt"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
-Name: "en"; MessagesFile: "compiler:Languages\English.isl"
-Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 
 [Tasks]
 Name: "atalho"; Description: "Atalho do painel na área de trabalho"; Flags: unchecked
