@@ -45,6 +45,7 @@ Source: "{#Raiz}\app\central.html"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\central.ps1"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\notificacoes.html"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\aparencia-central.js"; DestDir: "{app}\app"; Flags: ignoreversion
+Source: "{#Raiz}\app\i18n.js"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\tras.ps1"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\fundo.ps1"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\icone.ico"; DestDir: "{app}\app"; Flags: ignoreversion
