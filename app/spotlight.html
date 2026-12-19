@@ -69,7 +69,7 @@ function calcular(txt) {
   const soma = () => { let v = prod(); while (s[i] === '+' || s[i] === '-') { const o = s[i++]; const d = prod(); v = o === '+' ? v + d : v - d; } return v; };
   try { const v = soma(); if (i !== s.length || !isFinite(v)) return null; return +v.toPrecision(12); } catch { return null; }
 }
-const fmt = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 6 });
+const fmt = v => v.toLocaleString(window.enhIdiomaLocale?.() || 'pt-BR', { maximumFractionDigits: 6 });
 
 // ---- conversões: "10 km em milhas", "30 c em f", "100 usd" ----
 const UNID = {
@@ -90,7 +90,7 @@ async function converter(txt) {
     const cod = MOEDAS[de];
     try {
       if (!cotacoes[cod] || Date.now() - cotacoes[cod].em > 600000) { const j = await (await fetch(`https://economia.awesomeapi.com.br/json/last/${cod}-BRL`)).json(); cotacoes[cod] = { v: +j[cod + 'BRL'].bid, em: Date.now() }; }
-      return `${fmt(v)} ${cod} = ${(v * cotacoes[cod].v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`;
+      return `${fmt(v)} ${cod} = ${(v * cotacoes[cod].v).toLocaleString(window.enhIdiomaLocale?.() || 'pt-BR', { style: 'currency', currency: 'BRL' })}`;
     } catch { return null; }
   }
   const a = UNID[de]; if (!a) return null;
@@ -155,5 +155,6 @@ enh.aoAbrir(d => {
 });
 enh.aoFechar(() => $('#caixa').classList.remove('aberto'));
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>

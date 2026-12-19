@@ -272,16 +272,16 @@ const NOMES = { boas: 'Boas-vindas', tema: 'Tema', recursos: 'Recursos', otim: '
 
 // ---------- prévia ----------
 function arquivoFundo(nome) { const f = fundos.find(x => x.nome === nome) || fundos.find(x => x.nome.includes(nome)); return f ? f.arquivo : ''; }
-function hora() { return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
+function hora() { return new Date().toLocaleTimeString(window.enhIdiomaLocale?.() || 'pt-BR', { hour: '2-digit', minute: '2-digit' }); }
 const ICONES_DOCK = [['#f59e0b', '&#xE8B7;'], ['#2563eb', '&#xE774;'], ['#16a34a', '&#xE8D6;'], ['#7c3aed', '&#xE7FC;'], ['#0ea5e9', '&#xE715;'], ['#e11d48', '&#xE714;'], ['#475569', '&#xE756;']];
 function mock(t, rec) {
   rec = rec || esc_.recursos;
   const ligado = id => rec[id] !== false;
   const cor = t.barra.vidro === 'windows' ? 'rgba(40,40,52,.55)' : t.barra.cor_vidro + Math.round((1 - t.barra.transparencia * 0.7) * 255).toString(16).padStart(2, '0');
-  const dia = new Date().toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', '');
+  const dia = new Date().toLocaleDateString(window.enhIdiomaLocale?.() || 'pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', '');
   return `<div class="mock" style="background-image:url('${arquivoFundo(t.fundo)}')">
     ${ligado('topo') ? `<div class="m-topo"><span class="ic">&#xE8FC;</span><b>Explorador</b><i>Arquivo</i><i>Editar</i><i>Exibir</i><span class="dir"><span class="ic">&#xE701;</span><span class="ic">&#xE767;</span><span class="ic">&#xE83F;</span><span>${dia} ${hora()}</span></span></div>` : ''}
-    ${ligado('widgets') ? `<div class="m-wid ${t.widgets}"><div class="w-hora"><b>${hora()}</b><small>${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</small></div>
+    ${ligado('widgets') ? `<div class="m-wid ${t.widgets}"><div class="w-hora"><b>${hora()}</b><small>${new Date().toLocaleDateString(window.enhIdiomaLocale?.() || 'pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</small></div>
       <div>☀ <b>28°</b> Ensolarado<div class="barras"><i style="height:40%"></i><i style="height:65%"></i><i style="height:90%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:35%"></i></div></div>
       <div>Dólar <b>R$ 5,42</b><br><small>Euro R$ 6,31 · Bitcoin</small></div></div>` : ''}
     ${ligado('dock') ? `<div class="m-dock" style="background:${cor}">${ICONES_DOCK.map(([c, g], i) => `<span class="${i === 2 ? 'g' : ''}" style="background:linear-gradient(160deg, ${c}, ${c}aa)"><i class="ic">${g}</i></span>`).join('')}</div>`
@@ -517,5 +517,6 @@ $('#btPular').onclick = () => enh.assistenteFechar(passos[atual] === 'fim' ? 'pa
   ir(0);
 })();
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>

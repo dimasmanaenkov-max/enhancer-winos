@@ -111,21 +111,22 @@ const $ = s => document.querySelector(s);
 let est = {};
 let mexendo = { volume: 0, brilho: 0 };
 
-const liga = (id, v, txtOn = 'Ligado', txtOff = 'Desligado', txtEl) => {
+const t = s => window.enhI18n?.t(s) || s;
+const liga = (id, v, txtOn = t('Ligado'), txtOff = t('Desligado'), txtEl) => {
   const el = $('#' + id); el.style.display = v === null || v === undefined ? (id === 'desempenho' ? 'none' : '') : '';
   el.classList.toggle('ligado', !!v);
-  if (txtEl) $(txtEl).textContent = v === null || v === undefined ? 'Indisponível' : v ? txtOn : txtOff;
+  if (txtEl) $(txtEl).textContent = v === null || v === undefined ? t('Indisponível') : v ? txtOn : txtOff;
 };
 
 function mostrar(e) {
   Object.assign(est, e);
-  if ('wifi' in e) { liga('wifi', est.wifi); $('#rede').textContent = est.wifi === null ? 'Sem Wi‑Fi' : est.wifi ? (est.rede || 'Sem rede') : 'Desligado'; }
+  if ('wifi' in e) { liga('wifi', est.wifi); $('#rede').textContent = est.wifi === null ? t('Sem Wi‑Fi') : est.wifi ? (est.rede || t('Sem rede')) : t('Desligado'); }
   if ('bluetooth' in e) { liga('bluetooth', est.bluetooth, 'Ligado', 'Desligado', '#btTxt'); if (est.bluetooth) aparelhosBT(); }
-  if ('escuro' in e) liga('escuro', est.escuro, 'Ativado', 'Desativado', '#escTxt');
+  if ('escuro' in e) liga('escuro', est.escuro, t('Ativado'), t('Desativado'), '#escTxt');
   if ('desempenho' in e) { liga('desempenho', est.desempenho); $('#desempenho').style.display = est.desempenho === null ? 'none' : ''; }
   if ('aviao' in e) liga('aviao', est.aviao);
   if ('naoperturbe' in e) liga('naoperturbe', est.naoperturbe);
-  if ('saida' in e) $('#saidaNome').textContent = est.saida ? 'Saída: ' + est.saida : '';
+  if ('saida' in e) $('#saidaNome').textContent = est.saida ? t('Saída: ') + est.saida : '';
   if ('brilho' in e) {
     $('#blocoBrilho').style.display = est.brilho === null || est.brilho === undefined ? 'none' : '';
     if (est.brilho !== null && Date.now() - mexendo.brilho > 1500) faixa('brilho', est.brilho);
@@ -134,8 +135,8 @@ function mostrar(e) {
   if ('mudo' in e) { $('#mudo').style.background = est.mudo ? 'rgba(255,255,255,.2)' : ''; $('#volIc').innerHTML = est.mudo || est.volume === 0 ? '&#xE74F;' : '&#xE767;'; }
   if ('midia' in e) {
     const m = est.midia;
-    $('#mTitulo').textContent = m && m.titulo ? m.titulo : 'Nada tocando';
-    $('#mArtista').textContent = m && m.titulo ? (m.artista || appNome(m.app)) : 'Abra uma música ou vídeo';
+    $('#mTitulo').textContent = m && m.titulo ? m.titulo : t('Nada tocando');
+    $('#mArtista').textContent = m && m.titulo ? (m.artista || appNome(m.app)) : t('Abra uma música ou vídeo');
     $('#mTocar').innerHTML = m && m.tocando ? '&#xE769;' : '&#xE768;';
     const cp = document.querySelector('.capa'); cp.style.backgroundImage = m && m.capa ? 'url(data:image/jpeg;base64,' + m.capa + ')' : ''; cp.innerHTML = m && m.capa ? '' : '&#xEC4F;';
   }
@@ -177,7 +178,7 @@ $('#btSaida').onclick = async () => {
   const s = $('#saidas'); if (s.classList.toggle('aberto')) {
     const r = await enh.centralCmd({ c: 'saidas' });
     s.innerHTML = ''; (r.saidas || []).forEach(x => { const d = document.createElement('div'); d.className = x.atual ? 'atual' : ''; d.innerHTML = '<span class="ic">&#xE7F5;</span>'; d.append(x.nome); d.onclick = async () => { mostrar(await enh.centralCmd({ c: 'saida', v: x.id })); s.classList.remove('aberto'); atualizar(); }; s.appendChild(d); });
-    if (!(r.saidas || []).length) s.textContent = 'Nenhuma saída encontrada';
+    if (!(r.saidas || []).length) s.textContent = t('Nenhuma saída encontrada');
   }
 };
 $('#bloquear').onclick = () => enh.centralAcao('bloquear');
@@ -201,7 +202,7 @@ async function bateria() {
       if (b.level === 1 && b.charging && b.chargingTime === 0 && b.dischargingTime === Infinity && !temBateria) { $('#bat').textContent = ''; return; }
       const p = Math.round(b.level * 100);
       const ic = b.charging ? '&#xE83E;' : ['&#xE850;', '&#xE851;', '&#xE852;', '&#xE853;', '&#xE854;', '&#xE855;', '&#xE856;', '&#xE857;', '&#xE858;', '&#xE859;', '&#xE83F;'][Math.round(p / 10)];
-      $('#bat').innerHTML = `<span class="ic" style="font-size:16px">${ic}</span>${p}%${b.charging ? ' · carregando' : ''}`;
+      $('#bat').innerHTML = `<span class="ic" style="font-size:16px">${ic}</span>${p}%${b.charging ? t(' · carregando') : ''}`;
     };
     b.onlevelchange = b.onchargingchange = pinta; pinta();
   } catch { }
@@ -227,5 +228,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape') enh.centralFechar(); 
 new ResizeObserver(ajustarAltura).observe($('#tudo'));
 </script>
 <script src="aparencia-central.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>

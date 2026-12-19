@@ -82,7 +82,10 @@ ipcMain.handle('barra:salvar', (_e, c) => {
   fs.writeFileSync(CONFIG_BARRA, JSON.stringify(c, null, 2));   // o módulo da barra relê sozinho em ~1 s
   return true;
 });
-ipcMain.handle('app:salvar', (_e, mudancas) => salvarApp(mudancas));
+ipcMain.handle('app:salvar', (_e, mudancas) => {
+  if ('idioma' in mudancas && !['pt', 'en', 'ru'].includes(mudancas.idioma)) throw new TypeError('Idioma não suportado');
+  return salvarApp(mudancas);
+});
 function salvarApp(mudancas) {
   const c = { ...lerConfig(), ...mudancas };
   fs.writeFileSync(CONFIG, JSON.stringify(c, null, 2));
@@ -91,6 +94,9 @@ function salvarApp(mudancas) {
   else if (widgets) { const lado = widgets.getBounds().x; widgets.setBounds(area()); if (widgets.getBounds().x !== lado) mandarParaTras(widgets); widgets.webContents.send('config:mudou', c); }
   if (painel && !painel.isDestroyed()) painel.webContents.send('config:mudou', c);
   if ('central_aparencia' in mudancas) [central, notif].forEach(j => { if (j && !j.isDestroyed()) { aplicarEfeito(j, c); j.webContents.send('config:mudou', c); } });
+  if ('idioma' in mudancas) [menu, central, notif, topo, spot, assistente].forEach(j => {
+    if (j && !j.isDestroyed()) j.webContents.send('config:mudou', c);
+  });
   return c;
 }
 ipcMain.handle('fundos:listar', () => fs.readdirSync(FUNDOS).filter(f => /\.(png|jpe?g)$/i.test(f))
@@ -758,7 +764,14 @@ async function verificarAtualizacao() {
       salvarConfigSo({ avisou_versao: v });
       const { Notification } = require('electron');
       if (Notification.isSupported()) {
-        const n = new Notification({ title: 'Nova versão do Enhancer WinOS', body: `A versão ${v} chegou. Clique para atualizar: suas configurações continuam iguais.`, icon: path.join(__dirname, 'icone.png') });
+        const en = lerConfig().idioma === 'en', ru = lerConfig().idioma === 'ru';
+        const n = new Notification({
+          title: en ? 'New Enhancer WinOS version' : ru ? 'Новая версия Enhancer WinOS' : 'Nova versão do Enhancer WinOS',
+          body: en ? `Version ${v} is here. Click to update; your settings will stay the same.` :
+            ru ? `Вышла версия ${v}. Нажмите, чтобы обновить программу; ваши настройки сохранятся.` :
+              `A versão ${v} chegou. Clique para atualizar: suas configurações continuam iguais.`,
+          icon: path.join(__dirname, 'icone.png')
+        });
         n.on('click', () => { abrirPainel(); setTimeout(() => painel?.webContents.send('painel:ir', 'atualizacoes'), 700); });
         n.show();
       }
