@@ -277,6 +277,12 @@ cd ..
 
 Para testar uma mudança direto na cópia instalada: `barra\atualizar-instalado.ps1`.
 
+### Compilação automática no GitHub Actions
+
+O repositório inclui o workflow **Build Windows Installer**, que pode ser iniciado manualmente na aba Actions ou executado automaticamente em alterações do branch principal e do branch de traduções. Ele instala Rust MSVC, Node.js e Inno Setup, executa os testes, compila o componente Rust e o aplicativo Electron e cria o EXE com suporte ao português, inglês e russo.
+
+Ao terminar, o instalador aparece em **Artifacts** na execução do workflow. Para baixar, abra a execução concluída no Actions e escolha o artefato `Enhancer-WinOS-installer`.
+
 ## Estrutura do projeto
 
 | Pasta / arquivo | O que tem |
