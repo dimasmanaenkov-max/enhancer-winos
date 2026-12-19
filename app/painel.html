@@ -93,6 +93,7 @@
   <nav>
     <div class="perfil"><span class="logo"></span><div><b>Enhancer WinOS</b><span id="versaoTxt">Xerife Tech</span></div></div>
     <button data-p="barra" class="ativo"><span class="ic">&#xE90E;</span>Barra de tarefas</button>
+    <button data-p="lingua"><span class="ic">&#xE775;</span>Idioma</button>
     <button data-p="animacoes"><span class="ic">&#xE945;</span>Animações</button>
     <button data-p="aparencia"><span class="ic">&#xE790;</span>Aparência</button>
     <button data-p="widgets"><span class="ic">&#xE9CA;</span>Widgets</button>
@@ -103,6 +104,11 @@
     <button data-p="seguranca"><span class="ic">&#xE83D;</span>Segurança e restauração</button>
   </nav>
   <main>
+    <section class="pagina" id="lingua">
+      <h1>Idioma da interface</h1>
+      <div class="item"><span class="ic">&#xE775;</span><div class="txt">Idioma da interface<small>Selecione o idioma usado em todas as telas do Enhancer WinOS.</small></div>
+        <select id="idioma"><option value="pt">Português</option><option value="en">Inglês</option><option value="ru">Russo</option></select></div>
+    </section>
     <section class="pagina ativa" id="barra">
       <h1>Barra de tarefas</h1>
       <div id="avisoEstado"></div>
@@ -347,6 +353,7 @@ function widgetsPainel(cfg) {
   });
 
   const cfg = await enh.config();
+  $('#idioma').value = cfg.idioma || 'pt';
   const lig = $('#widgetsLiga'); lig.checked = cfg.widgets !== false; rotulo(lig);
   lig.onchange = async () => { rotulo(lig); await enh.salvarApp({ widgets: lig.checked }); salvo(); };
   $('#cidadeAtual').textContent = 'Atual: ' + (cfg.cidade?.nome || '—');
@@ -364,7 +371,7 @@ function widgetsPainel(cfg) {
   };
   widgetsPainel(cfg);
   $('#btBuscar').onclick = buscar; $('#buscaCidade').onkeydown = e => { if (e.key === 'Enter') buscar(); };
-  $('#btRestaurar').onclick = async () => { if (confirm('Voltar a barra, o tema e o fundo do Windows ao original?')) await enh.restaurar(); };
+  $('#btRestaurar').onclick = async () => { if (confirm(window.enhI18n?.t('Voltar a barra, o tema e o fundo do Windows ao original?') || 'Voltar a barra, o tema e o fundo do Windows ao original?')) await enh.restaurar(); };
   estado();
   enh.aoIr(p => document.querySelector('nav button[data-p="' + p + '"]')?.click());
   paginasNovas(cfg, PROGRAMAS);
@@ -454,5 +461,6 @@ function paginasNovas(cfg, PROGRAMAS) {
   document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => { if (b.dataset.p === 'otim') carregarOtim(); if (b.dataset.p === 'programas') carregarProgs(); }));
 }
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>

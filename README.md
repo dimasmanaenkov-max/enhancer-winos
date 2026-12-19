@@ -13,7 +13,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/vers%C3%A3o-0.6.0-22E1FF?style=for-the-badge" alt="Versão 0.6.0">
   <img src="https://img.shields.io/badge/Windows-11-2B2B2B?style=for-the-badge&logo=windows" alt="Windows 11">
-  <img src="https://img.shields.io/badge/idioma-pt--BR-3DFF9A?style=for-the-badge" alt="Português do Brasil">
+  <img src="https://img.shields.io/badge/idiomas-pt--BR%20%7C%20en%20%7C%20ru-3DFF9A?style=for-the-badge" alt="Português, English, Русский">
   <img src="https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-FFD34D?style=for-the-badge" alt="Grátis">
 </p>
 
@@ -58,7 +58,7 @@
 
 O **Enhancer WinOS** deixa o Windows 11 com o visual e a praticidade dos Macs atuais, mas **sem trocar o Windows por uma imitação**. Ele não esconde a barra de tarefas para desenhar outra por cima: ele **modifica a própria barra original**, então tudo continua funcionando como antes (apps fixados, pré-visualização das janelas, bandeja, arrastar e soltar).
 
-Por cima disso ele traz telas novas, todas em português e com vidro de verdade (acrílico do Windows):
+Por cima disso ele traz telas novas, disponíveis em português, inglês e russo, com vidro de verdade (acrílico do Windows):
 
 | | |
 |---|---|
@@ -185,7 +185,7 @@ Clique com o **botão direito** num espaço vazio do **Menu Iniciar**, da **Cent
 ### Painel de configurações
 ![Painel de configurações: barra de tarefas](docs/painel-barra.png)
 
-Páginas **Barra de tarefas**, **Animações**, **Aparência**, **Widgets**, **Recursos do Mac**, **Otimização**, **Programas**, **Atualizações** e **Segurança e restauração**. Cada mudança vale na hora.
+Páginas **Idioma**, **Barra de tarefas**, **Animações**, **Aparência**, **Widgets**, **Recursos do Mac**, **Otimização**, **Programas**, **Atualizações** e **Segurança e restauração**. Em **Idioma**, escolha Português, English ou Русский; a seleção é salva e aplicada em todas as telas. Cada mudança vale na hora.
 
 ## Atalhos
 

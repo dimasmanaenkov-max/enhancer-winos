@@ -55,8 +55,9 @@ window.__clicar = (x, y) => {
 enh.aoApp(n => { $('#app').textContent = n; });
 function relogio() {
   const d = new Date();
-  const dia = d.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
-  $('#hora').textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + '  ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const locale = window.enhIdiomaLocale?.() || 'pt-BR';
+  const dia = d.toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+  $('#hora').textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + '  ' + d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
 }
 relogio(); setInterval(relogio, 5000);
 navigator.getBattery?.().then(b => {
@@ -69,5 +70,7 @@ navigator.getBattery?.().then(b => {
   pinta(); b.onlevelchange = pinta; b.onchargingchange = pinta;
 });
 </script>
+<script src="i18n.js"></script>
+<script>window.enh.config().then(c => { window.enhI18n?.aplicar(c.idioma); relogio(); });</script>
 </body>
 </html>

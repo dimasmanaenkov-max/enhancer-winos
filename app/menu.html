@@ -302,7 +302,7 @@ function buscar() {
   const r = $('#resultados'); r.innerHTML = '';
   const v = conta(bruto);
   const extra = document.createElement('div'); extra.className = 'extras';
-  if (v !== null) extra.appendChild(linha('&#xE8EF;', '= ' + v.toLocaleString('pt-BR', { maximumFractionDigits: 10 }), 'Calculadora · clique para copiar', () => { navigator.clipboard.writeText(String(v)); aviso('Resultado copiado'); }));
+  if (v !== null) extra.appendChild(linha('&#xE8EF;', '= ' + v.toLocaleString(window.enhIdiomaLocale?.() || 'pt-BR', { maximumFractionDigits: 10 }), 'Calculadora · clique para copiar', () => { navigator.clipboard.writeText(String(v)); aviso('Resultado copiado'); }));
   res.slice(0, 24).forEach(a => r.appendChild(elItem(a.id, -1, 'busca')));
   const aj = AJUSTES.filter(([n]) => norm(n).includes(q)).slice(0, 4);
   aj.forEach(([n, u]) => extra.appendChild(linha('&#xE713;', n, 'Configurações do Windows', () => { enh.menuAcao('ajuste', u); fechar(); })));
@@ -474,5 +474,6 @@ enh.aoAbrir(async ({ lista, salvo, fundo, cor, usuario, escala, estiloFundo, rec
 enh.aoFechar(() => { document.body.classList.remove('aberto'); fecharPasta(false); $('#ctx').style.display = 'none'; });
 addEventListener('resize', () => desenhar());
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>

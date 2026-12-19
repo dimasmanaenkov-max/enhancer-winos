@@ -6,7 +6,8 @@
   "main": "main.js",
   "author": "Xerife Tech",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "test": "node --test i18n.test.js"
   },
   "devDependencies": {
     "electron": "^33.0.0"
