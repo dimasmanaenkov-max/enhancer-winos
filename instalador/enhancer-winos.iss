@@ -26,6 +26,8 @@ CloseApplications=no
 
 [Languages]
 Name: "pt"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "en"; MessagesFile: "compiler:Languages\English.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 
 [Tasks]
 Name: "atalho"; Description: "Atalho do painel na área de trabalho"; Flags: unchecked
@@ -45,6 +47,7 @@ Source: "{#Raiz}\app\central.html"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\central.ps1"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\notificacoes.html"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\aparencia-central.js"; DestDir: "{app}\app"; Flags: ignoreversion
+Source: "{#Raiz}\app\i18n.js"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\tras.ps1"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\fundo.ps1"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\icone.ico"; DestDir: "{app}\app"; Flags: ignoreversion

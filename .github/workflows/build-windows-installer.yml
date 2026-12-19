@@ -1,0 +1,119 @@
+name: Build Windows Installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feature/multilingual-interface
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-installer:
+    name: Build Electron and Rust installer
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Set up Rust
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add x86_64-pc-windows-msvc
+          rustc --version
+          cargo --version
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+
+      - name: Install Electron dependencies
+        shell: pwsh
+        working-directory: app
+        run: npm ci
+
+      - name: Run localization tests
+        shell: pwsh
+        working-directory: app
+        run: npm test
+
+      - name: Check JavaScript syntax
+        shell: pwsh
+        working-directory: app
+        run: |
+          node --check main.js
+          node --check preload.js
+          node --check i18n.js
+          node --check i18n.test.js
+
+      - name: Build Rust bar component
+        shell: pwsh
+        working-directory: barra
+        run: cargo build --release --locked
+
+      - name: Verify required build outputs
+        shell: pwsh
+        run: |
+          $required = @(
+            "barra\target\release\enhancer-barra.exe",
+            "barra\target\release\enhancer_barra.dll",
+            "app\node_modules\electron\dist\electron.exe",
+            "app\i18n.js"
+          )
+          foreach ($path in $required) {
+            if (-not (Test-Path $path)) {
+              throw "Required build output missing: $path"
+            }
+          }
+
+      - name: Build EXE installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            throw "Inno Setup compiler not found: $iscc"
+          }
+          & $iscc "instalador\enhancer-winos.iss"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Inno Setup failed with exit code $LASTEXITCODE"
+          }
+
+      - name: Verify and summarize installer
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem dist -Filter "Enhancer-WinOS-*-Instalador.exe" |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if (-not $installer) {
+            throw "Installer EXE was not created"
+          }
+          $hash = (Get-FileHash $installer.FullName -Algorithm SHA256).Hash
+          "## Installer" >> $env:GITHUB_STEP_SUMMARY
+          "- File: ``$($installer.Name)``" >> $env:GITHUB_STEP_SUMMARY
+          "- Size: ``$([Math]::Round($installer.Length / 1MB, 2)) MB``" >> $env:GITHUB_STEP_SUMMARY
+          "- SHA256: ``$hash``" >> $env:GITHUB_STEP_SUMMARY
+          "installer_path=$($installer.FullName)" >> $env:GITHUB_OUTPUT
+        id: installer
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Enhancer-WinOS-installer
+          path: dist/Enhancer-WinOS-*-Instalador.exe
+          if-no-files-found: error
